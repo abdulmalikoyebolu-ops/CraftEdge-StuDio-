@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAFTEDGE STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior:smooth; }
+body { background:#0d0d1a; color:#fff; overflow-x:hidden; }
+
+/* Header */
+header {
+  position:sticky; top:0; z-index:100;
+  background:#1c1c3a;
+  padding:20px; text-align:center; border-bottom:3px solid #00f0ff;
+}
+nav a {
+  color:#fff; margin:0 15px; font-weight:600; text-decoration:none; transition:0.3s;
+}
+nav a:hover { color:#00ffe3; transform:scale(1.1); }
+
+/* Profile Top Section */
+.profile-top-container {
+  position: relative; width: 100%; text-align: center;
+  padding-top: 120px; overflow:hidden; background:#1c1c3a;
+}
+.profile-top-banner {
+  position:absolute; top:0; left:0;
+  width:100%; height:160px;
+  background: url('https://4kwallpapers.com/images/wallpapers/one-piece-character-3840x2160-15328.jpeg') center/cover no-repeat;
+  filter: blur(2px) brightness(0.8); /* reduced blur */
+  transform: scale(1.02);
+  z-index:0;
+}
+.profile-top-content {
+  position: relative; z-index:1;
+  display: flex; flex-direction: column; align-items: center;
+}
+.profile-top-content img {
+  width:160px; height:160px; border-radius:50%;
+  margin-top:-80px; object-fit:cover;
+  mix-blend-mode: lighten;
+  box-shadow:0 10px 20px rgba(0,0,0,0.5);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.profile-top-content img:hover { transform: scale(1.05); }
+.profile-top-content h1 {
+  font-family:'Montserrat', sans-serif;
+  font-weight:800; font-size:2.5rem; color:#00f0ff;
+  margin-top:15px;
+}
+
+/* Hero Section */
+.hero {
+  position:relative; text-align:center; padding:140px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.5)),
+              url('https://png.pngtree.com/thumb_back/fh260/background/20221125/pngtree-graphic-designer-working-at-studio-with-laptop-and-computer-photo-image_42394482.jpg') center/cover no-repeat;
+}
+.hero h2, .hero p, .hero button { position:relative; z-index:1; opacity:0; }
+.hero h2 { font-size:3rem; color:#00f0ff; margin-bottom:20px; text-shadow:2px 2px 10px rgba(0,0,0,0.8); animation:fadeUp 1s forwards 0.2s; }
+.hero p { font-size:1.3rem; max-width:700px; margin:auto; color:#fff; text-shadow:1px 1px 8px rgba(0,0,0,0.7); animation:fadeUp 1s forwards 0.4s; }
+.hero button {
+  margin-top:30px; padding:12px 28px; background:#00f0ff; border:none; border-radius:6px;
+  font-weight:bold; cursor:pointer; transition:0.3s; animation:fadeUp 1s forwards 0.6s;
+}
+.hero button:hover { background:#00ffe3; transform:scale(1.05); }
+
+/* About Section */
+.about { padding:60px 20px; background:#121232; }
+.about h2 { text-align:center; margin-bottom:30px; color:#00f0ff; }
+.about p { max-width:800px; margin:auto; font-size:1.15rem; line-height:1.7; animation:fadeUp 1s forwards; opacity:0; }
+
+/* Services Section */
+.services { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; padding:50px 20px; background:#1c1c3a; }
+.services h2 { width:100%; text-align:center; margin-bottom:40px; color:#00f0ff; }
+.service-card {
+  background:linear-gradient(145deg,#222244,#1c1c3a);
+  padding:30px; border-radius:15px; width:280px; text-align:center;
+  transition: transform 0.5s, box-shadow 0.5s; cursor:pointer;
+  opacity:0; transform:translateY(30px) scale(0.95);
+}
+.service-card h3 { color:#00ffe3; margin-bottom:12px; }
+.service-card p { font-size:1rem; line-height:1.5; }
+.service-card.show { opacity:1; transform:translateY(0) scale(1); }
+
+/* Gallery Section */
+.gallery { padding:50px 20px; background:#1c1c3a; }
+.gallery h2 { text-align:center; margin-bottom:30px; color:#00f0ff; }
+.gallery-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.gallery-grid img {
+  width:220px; height:150px; object-fit:cover;
+  border:3px solid #00f0ff; border-radius:12px;
+  cursor:pointer; transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery-grid img:hover { transform:scale(1.05); box-shadow:0 10px 20px rgba(0,255,255,0.5); }
+
+/* Contact Section */
+.contact { padding:60px 20px; background:#121232; }
+.contact h2 { text-align:center; margin-bottom:25px; color:#00f0ff; }
+.contact form { max-width:500px; margin:auto; display:flex; flex-direction:column; gap:15px; }
+.contact input, .contact textarea { padding:12px; border-radius:6px; border:none; font-size:1rem; }
+.contact button {
+  padding:12px; background:#00f0ff; color:#fff; border:none; cursor:pointer; border-radius:6px; font-weight:bold;
+  transition:0.3s;
+}
+.contact button:hover { background:#00ffe3; }
+.contact-info { text-align:center; margin-top:20px; font-size:1.1rem; }
+.contact-info a { color:#00f0ff; text-decoration:none; font-weight:600; }
+.contact-info a:hover { color:#00ffe3; text-decoration:underline; }
+
+/* Footer */
+footer { text-align:center; padding:20px; background:#0d0d1a; border-top:3px solid #00f0ff; }
+
+/* Animations */
+@keyframes fadeUp { 0%{transform:translateY(20px); opacity:0;} 100%{transform:translateY(0); opacity:1;} }
+
+/* Responsive */
+@media (max-width:768px){
+  .services { flex-direction: column; align-items: center; }
+  .gallery-grid img { width:80%; height:auto; }
+  .profile-top-banner { height:120px; }
+  .profile-top-content img { width:120px; height:120px; margin-top:-60px; }
+  .profile-top-content h1 { font-size:2rem; }
+  .hero { padding:100px 15px; }
+  .hero h2 { font-size:2.2rem; }
+  .hero p { font-size:1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Profile Top -->
+<section class="profile-top-container">
+  <div class="profile-top-banner"></div>
+  <div class="profile-top-content">
+    <img id="profile-pic" src="https://cdn.vectorstock.com/i/1000v/49/22/pictures-of-tools-for-graphic-designers-vector-18094922.jpg" alt="Profile Picture">
+    <h1>CRAFTEDGE STUDIO</h1>
+    <input type="file" id="profileUpload" accept="image/*" style="display:none;">
+  </div>
+</section>
+
+<header>
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <h2>Your Edge in Design</h2>
+  <p>Professional Graphic Design, Printing, Signage, and Branding Solutions to bring your ideas to life.</p>
+  <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View Services</button>
+</section>
+
+<section class="about" id="about">
+  <h2>About Me</h2>
+  <p>I am Abdulmalik, founder of CRAFTEDGE STUDIO. We specialize in high-quality graphic design, printing, signage, and branding solutions. Our goal is to deliver creative and professional designs for all your branding needs.</p>
+</section>
+
+<section class="services" id="services">
+  <h2>Services</h2>
+  <div class="service-card">
+    <h3>Graphic Design</h3>
+    <p>Logo Design, Flyers, Posters, Social Media Graphics, Business Cards, Digital Illustrations, Presentation Designs.</p>
+  </div>
+  <div class="service-card">
+    <h3>Printing</h3>
+    <p>Stickers, Labels, Flyers, Posters, Invitations, Greeting Cards, Custom Merchandise Prints.</p>
+  </div>
+  <div class="service-card">
+    <h3>Signage</h3>
+    <p>Outdoor Signs, Banners, Window Graphics, Vehicle Wraps, Indoor Signage, Directional Signs.</p>
+  </div>
+  <div class="service-card">
+    <h3>Branding</h3>
+    <p>Brand Identity, Logo Refresh, Marketing Materials, Social Media Branding, Business Strategy Designs.</p>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery-grid"></div>
+  <input type="file" id="galleryUpload" accept="image/*" multiple style="display:none;">
+  <button onclick="document.getElementById('galleryUpload').click()" style="margin-top:20px; background:#00f0ff; padding:10px 20px; border:none; border-radius:6px; color:#fff; cursor:pointer; font-weight:bold;">Add Images</button>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact</h2>
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <div class="contact-info">
+    <p><strong>Email:</strong> <a href="mailto:abdulmalikoyebolu3@gmail.com" target="_blank">abdulmalikoyebolu3@gmail.com</a></p>
+    <p><strong>Call/WhatsApp:</strong> <a href="tel:09062280027">09062280027</a></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 CRAFTEDGE STUDIO. All rights reserved.</p>
+</footer>
+
+<script>
+// Profile picture persistence
+const profilePic = document.getElementById('profile-pic');
+const profileUpload = document.getElementById('profileUpload');
+const savedProfile = localStorage.getItem('profilePic');
+if(savedProfile) profilePic.src = savedProfile;
+
+profilePic.addEventListener('click', ()=> profileUpload.click());
+profileUpload.addEventListener('change', function() {
+  const file = this.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = e => {
+      profilePic.src = e.target.result;
+      localStorage.setItem('profilePic', e.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+// Gallery persistence
+const galleryGrid = document.querySelector('.gallery-grid');
+const galleryUpload = document.getElementById('galleryUpload');
+function loadGallery(){
+  const savedGallery = JSON.parse(localStorage.getItem('galleryImgs') || '[]');
+  galleryGrid.innerHTML = '';
+  savedGallery.forEach((src,index)=>{
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `Gallery Image ${index+1}`;
+    galleryGrid.appendChild(img);
+  });
+}
+loadGallery();
+
+galleryUpload.addEventListener('change', e=>{
+  const files = Array.from(e.target.files);
+  let savedGallery = JSON.parse(localStorage.getItem('galleryImgs') || '[]');
+  files.forEach(file=>{
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      savedGallery.push(ev.target.result);
+      localStorage.setItem('galleryImgs', JSON.stringify(savedGallery));
+      loadGallery();
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+// Contact form → WhatsApp
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const whatsappNumber = '2349066032901';
+  const waLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nMessage: ${message}`)}`;
+  window.open(waLink, '_blank');
+  document.getElementById('contactForm').reset();
+});
+
+// Services scroll reveal
+const serviceCards = document.querySelectorAll('.service-card');
+window.addEventListener('scroll', ()=>{
+  const trigger = window.innerHeight * 0.85;
+  serviceCards.forEach((card,i)=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < trigger){
+      card.classList.add('show');
+      card.style.transitionDelay = `${i*0.2}s`;
+    }
+  });
+});
+</script>
+
+</body>
+</html>
